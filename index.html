@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      font-family: monospace;
+    }
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 200px;
+    }
+    input {
+      background: #000;
+      border: 1px solid #333;
+      color: #ccc;
+      font-family: monospace;
+      font-size: 13px;
+      padding: 9px 10px;
+      outline: none;
+      width: 100%;
+    }
+    input::placeholder { color: #444; }
+    input:focus { border-color: #555; }
+    button {
+      background: #000;
+      border: 1px solid #333;
+      color: #aaa;
+      font-family: monospace;
+      font-size: 13px;
+      padding: 9px;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    button:hover { border-color: #555; color: #ddd; }
+    #error { font-size: 11px; color: #555; text-align: center; min-height: 14px; }
+    #lockout {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 999;
+    }
+    #lockout.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <input type="password" id="pw" placeholder="password">
+    <button onclick="check()">check</button>
+    <div id="error"></div>
+  </div>
+  <div id="lockout"></div>
+
+  <script>
+    const HASH = "99c7fe2f00f8d9a3d8d80e612526c6e9a95aff3a13c6847ff57d08698f398ea3";
+    let attempts = 0;
+
+    async function hash(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+    }
+
+    async function check() {
+      const h = await hash(document.getElementById("pw").value);
+      if (h === HASH) {
+        document.getElementById("error").innerText = "correct";
+        return;
+      }
+      attempts++;
+      if (attempts >= 2) {
+        document.getElementById("lockout").classList.add("active");
+      } else {
+        document.getElementById("error").innerText = "wrong";
+      }
+    }
+
+    document.getElementById("pw").addEventListener("keydown", e => {
+      if (e.key === "Enter") check();
+    });
+  </script>
+</body>
+</html>
