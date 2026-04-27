@@ -75,7 +75,7 @@
     async function check() {
       const h = await hash(document.getElementById("pw").value);
       if (h === HASH) {
-        document.getElementById("error").innerText = "correct";
+        window.location.href = "https://badideahere.github.io/wgvasb/";
         return;
       }
       attempts++;
