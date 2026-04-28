@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -64,17 +65,11 @@
   <div id="lockout"></div>
 
   <script>
-    const HASH = "0420c05f7d709005f84d617ed46af8d7d9566a7119dffc2028d499098d505634";
+    const PASSWORD = "thiswebsitesucks";
     let attempts = 0;
 
-    async function hash(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
-    }
-
-    async function check() {
-      const h = await hash(document.getElementById("pw").value);
-      if (h === HASH) {
+    function check() {
+      if (document.getElementById("pw").value === PASSWORD) {
         window.location.href = "https://badideahere.github.io/wgvasb/";
         return;
       }
@@ -90,5 +85,6 @@
       if (e.key === "Enter") check();
     });
   </script>
+
 </body>
 </html>
